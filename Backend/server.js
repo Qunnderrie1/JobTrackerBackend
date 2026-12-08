@@ -11,7 +11,7 @@ dotenv.config();
 // Connect to database
 connectDB();
 
-const allowedOrigin = ["https://jobtrackerwebapp.onrender.com"]
+const allowedOrigin = ["https://jobtrackerbackend-production-f053b568.up.railway.app/"]
 
 // Middleware 
 app.use(cookieParser());

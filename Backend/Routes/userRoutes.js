@@ -1,10 +1,5 @@
 import express from 'express'
 import { createUser, deleteUser, loginUser, logoutUser } from '../Controllers/UserController.js';
-import { User } from '../Models/UserModel.js'
-import bcrypt from 'bcrypt'
-import jwt from 'jsonwebtoken'
-import protect from './protect.js';
-import { generateToken } from '../generateToken.js';
 
 const router = express.Router();
 
