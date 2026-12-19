@@ -1,6 +1,6 @@
 import express from 'express'
 import { createUser, deleteUser, loginUser, logoutUser } from '../Controllers/UserController.js';
-
+import protect from './protect.js';
 const router = express.Router();
 
 
