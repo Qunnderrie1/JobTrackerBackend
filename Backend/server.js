@@ -17,7 +17,7 @@ const allowedOrigin = ["https://job-tracker-backend-ashy.vercel.app/"]
 
 // Middleware 
 app.use(cookieParser());
-app.use(cors({ origin: allowedOrigin, credentials: true }));
+app.use(cors({ origin: allowedOrigin || 3000, credentials: true }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
@@ -27,7 +27,7 @@ app.use('/jobs', JobRoutes);
 app.use('/user', userRoutes);
 
 
-const PORT = process.env.PORT || 5000
+const PORT = process.env.PORT || 3000
 
 
 app.listen(PORT, () => {
