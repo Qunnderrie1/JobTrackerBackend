@@ -1,17 +1,19 @@
+import 'dotenv/config.js';
 import express from 'express';
 import { connectDB } from './Database/index.js'
 import JobRoutes from './Routes/JobRoutes.js'
 import userRoutes from './Routes/userRoutes.js'
-import dotenv from 'dotenv'
 import cors from 'cors'
 import cookieParser from 'cookie-parser';
+
+
 const app = express();
-dotenv.config();
 
 // Connect to database
 connectDB();
 
-const allowedOrigin = ["https://jobtrackerbackend-production-f053b568.up.railway.app/"]
+
+const allowedOrigin = ["https://job-tracker-backend-ashy.vercel.app/"]
 
 // Middleware 
 app.use(cookieParser());

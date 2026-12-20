@@ -1,3 +1,4 @@
+import 'dotenv/config.js';
 import jwt from 'jsonwebtoken'
 import { User } from '../Models/UserModel.js'
 
