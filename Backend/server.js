@@ -13,7 +13,7 @@ const app = express();
 connectDB();
 
 
-const allowedOrigins = ["https://job-tracker-backend-ashy.vercel.app", "http://localhost:3000",]
+const allowedOrigins = ["https://job-tracker-web-app-q1ez-seven.vercel.app", "http://localhost:3000",]
 
 // Middleware 
 app.use(cookieParser());
