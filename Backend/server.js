@@ -13,11 +13,23 @@ const app = express();
 connectDB();
 
 
-const allowedOrigin = ["https://job-tracker-backend-ashy.vercel.app", "http://localhost:3000",]
+const allowedOrigins = ["https://job-tracker-backend-ashy.vercel.app", "http://localhost:3000",]
 
 // Middleware 
 app.use(cookieParser());
-app.use(cors({ origin: allowedOrigin, credentials: true, allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.use(cors({
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
+}));
+
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
